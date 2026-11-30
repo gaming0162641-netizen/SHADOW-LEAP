@@ -18,3 +18,7 @@
 footer{background:#180f2d;color:#a98dcf;text-align:center;padding:8px;font-size:9px;letter-spacing:2px;border-top:1px solid #ffffff15}footer span{color:var(--gold)}
 @media(min-width:700px){#app{min-height:min(100dvh,900px);border-radius:18px;margin:20px}#menu{padding:35px}.hero-art{height:185px}.level-grid{grid-template-columns:repeat(5,minmax(0,1fr));padding:20px 40px}.level-card{min-height:92px}.mobile-controls{max-width:650px;width:100%;margin:auto}}
 @media(max-height:650px){.hero-art{height:95px}.game-logo{font-size:52px;margin:7px}.hero p{margin:5px}.menu-buttons{gap:7px}.menu-buttons button{height:39px}.menu-foot{display:none}.version{display:none}}
+
+.download-game{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;width:100%;box-sizing:border-box;border:1px solid #8ee8ff88;border-radius:11px;padding:13px 18px;background:linear-gradient(180deg,#25a8c7,#176a9b);color:#fff;text-decoration:none;font:900 14px Nunito;letter-spacing:.7px;box-shadow:0 4px 0 #10446d,0 7px 18px #12091f55}
+.download-game:active{transform:translateY(3px);box-shadow:0 1px 0 #10446d}
+.download-game span{font-size:18px}

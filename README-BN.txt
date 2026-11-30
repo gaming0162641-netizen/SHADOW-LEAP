@@ -75,3 +75,13 @@ V5 NOTE (2026-11-30)
 - AdMob App ID and the three supplied ad unit IDs are configured in src/main.js.
 - Do not open index.html directly from the extracted folder. Run the Vite dev server or build the web assets first.
 - This is source code, not a ready-to-install APK/AAB. Live ad serving requires app review and policy/privacy setup.
+
+
+V6 UPDATE — DOWNLOAD BUTTON + GITHUB APK BUILD
+- Main menu-তে DOWNLOAD GAME বাটন যোগ করা হয়েছে।
+- বাটনটি GitHub Releases-এর latest SHADOW-LEAP.apk ফাইলে যায়।
+- .github/workflows/android-apk.yml যোগ করা হয়েছে; GitHub Actions Debug APK build করে Artifact হিসেবে দেবে।
+- প্রথম Release না হওয়া পর্যন্ত Download Game বাটনে APK পাওয়া যাবে না।
+- GitHub-এ আপলোডের সময় এই ফোল্ডারের ভেতরের সব ফাইল repository root-এ রাখবে; shadow-leap-game নামে nested folder করবে না।
+- Actions > Build Shadow Leap Android APK > Artifacts থেকে APK পাওয়া যাবে।
+- এই ZIP source project; APK এখনো build করা হয়নি।
