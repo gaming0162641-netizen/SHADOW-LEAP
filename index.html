@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#21113f">
+  <meta name="description" content="Shadow Leap: Escape the Traps — a colorful 2D platform puzzle adventure.">
+  <link rel="icon" type="image/png" href="./assets/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <title>Shadow Leap: Escape the Traps</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="splash" aria-label="Shadow Leap loading"><img src="./assets/app-icon.png" alt="Shadow Leap icon"><div class="splash-title">SHADOW <b>LEAP</b></div><small>ESCAPE THE TRAPS</small><div class="loading-track"><i></i></div></div>
+  <main id="app">
+    <header class="topbar"><span class="brand">SHADOW <b>LEAP</b></span><span id="topStats">♥ 5　● 0</span></header>
+    <section id="menu" class="screen">
+      <div class="hero">
+        <div class="eyebrow">A LITTLE ADVENTURE. A LOT OF TRAPS.</div>
+        <div class="game-logo"><span>SHADOW</span><b>LEAP</b></div>
+        <p>✦ &nbsp; ESCAPE THE TRAPS &nbsp; ✦</p>
+        <div class="hero-art"><div class="hero-glow"></div><img src="./assets/hero-character.png" alt="Shadow Leap hero" class="hero-character"><div class="hero-door">✦</div><div class="hero-platform"></div><div class="hero-spikes">▲ ▲ ▲ ▲ ▲</div></div>
+      </div>
+      <div class="menu-buttons">
+        <button id="playBtn" class="primary"><span>▶</span> PLAY GAME</button>
+        <button id="levelsBtn"><span>▦</span> SELECT LEVEL</button>
+        <button id="settingsBtn"><span>⚙</span> SETTINGS</button>
+        <button id="rewardBtn"><span>▶</span> WATCH AD FOR COINS</button>
+      </div>
+      <div class="menu-foot"><span>★ 20 EXCITING LEVELS</span><span>◆ COINS &amp; KEYS</span><span>⚡ TRICKY TRAPS</span></div>
+      <small class="version">VERSION 1.0 · MADE FOR ADVENTURERS</small>
+    </section>
+
+    <section id="levels" class="screen hidden">
+      <div class="section-head"><button class="back" data-back="menu">← BACK</button><h2>SELECT LEVEL</h2><span>♥ <b id="levelLives">5</b></span></div>
+      <div id="levelGrid" class="level-grid"></div>
+    </section>
+
+    <section id="settings" class="screen hidden">
+      <div class="section-head"><button class="back" data-back="menu">← BACK</button><h2>SETTINGS</h2><span></span></div>
+      <div class="settings-card">
+        <label>Sound effects <input id="soundToggle" type="checkbox" checked></label>
+        <label>Music <input id="musicToggle" type="checkbox"></label>
+        <p>Tip: Reach the glowing door to finish each level. Collect coins on the way!</p>
+        <button id="resetBtn" class="danger">RESET GAME PROGRESS</button>
+      </div>
+    </section>
+
+    <section id="game" class="screen hidden">
+      <div class="hud"><span id="levelName">LEVEL 01</span><span>● <b id="coins">0</b></span><span id="hearts">♥♥♥♥♥</span><span id="timer">0:00</span><button id="pauseBtn" aria-label="Pause">Ⅱ</button></div>
+      <canvas id="gameCanvas" width="960" height="540"></canvas>
+      <div class="mobile-controls">
+        <div class="move-controls"><button id="leftBtn">◀</button><button id="rightBtn">▶</button></div>
+        <button id="jumpBtn" class="jump">JUMP ⤒</button>
+      </div>
+    </section>
+
+    <section id="pause" class="overlay hidden">
+      <div class="dialog"><h2>PAUSED</h2><button id="resumeBtn" class="primary">RESUME</button><button id="restartBtn">RESTART LEVEL</button><button data-back="menu">MAIN MENU</button></div>
+    </section>
+    <section id="result" class="overlay hidden">
+      <div class="dialog"><div class="result-icon" id="resultIcon">✦</div><h2 id="resultTitle">LEVEL COMPLETE!</h2><p id="resultText">Great job!</p><button id="nextBtn" class="primary">NEXT LEVEL</button><button id="retryBtn">RETRY</button><button data-back="menu">MAIN MENU</button></div>
+    </section>
+    <footer>SHADOW LEAP <span>•</span> ESCAPE THE TRAPS</footer>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
