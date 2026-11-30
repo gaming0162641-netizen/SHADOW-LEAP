@@ -23,3 +23,14 @@ AdMob IDs (user-provided):
 - Live ads দিয়ে নিজের অ্যাপে বারবার পরীক্ষা করবে না; AdMob test ads ব্যবহার করবে।
 - ZIP হলো source project, APK নয়। APK GitHub Actions build সফল হলে পাওয়া যাবে।
 - Android AdMob integration native app build-এ কার্যকর; GitHub Pages browser-এ AdMob plugin বিজ্ঞাপন দেখাবে না।
+
+
+V9 FIX NOTES
+- HTML ও web manifest-এর icon/hero image path root folder অনুযায়ী সংশোধিত।
+- GitHub Pages workflow Vite build করে dist/ deploy করবে।
+- npm cache option বাদ দেওয়া হয়েছে, কারণ repository-তে lockfile নাও থাকতে পারে।
+- Android APK workflow আলাদা manual workflow_dispatch হিসেবে রাখা হয়েছে।
+- ZIP-এর সব ফাইল repository root-এ upload করতে হবে; ZIP-এর ভেতরের folder নয়।
+- GitHub Pages Settings > Build and deployment > Source: GitHub Actions রাখবে।
+- Android workflow থেকে APK তৈরি না হওয়া পর্যন্ত Download Game লিংক APK দিতে পারবে না।
+- এই ZIP source code; APK আগে থেকে তৈরি করা নেই।
