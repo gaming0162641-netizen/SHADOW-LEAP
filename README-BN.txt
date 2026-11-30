@@ -85,3 +85,14 @@ V6 UPDATE — DOWNLOAD BUTTON + GITHUB APK BUILD
 - GitHub-এ আপলোডের সময় এই ফোল্ডারের ভেতরের সব ফাইল repository root-এ রাখবে; shadow-leap-game নামে nested folder করবে না।
 - Actions > Build Shadow Leap Android APK > Artifacts থেকে APK পাওয়া যাবে।
 - এই ZIP source project; APK এখনো build করা হয়নি।
+
+
+V7 FIX — GITHUB PAGES LOADING
+-----------------------------
+আগের GitHub Pages-এ source index.html সরাসরি দেখানো হচ্ছিল, তাই Vite-এর package import resolve হয়নি এবং splash screen আটকে ছিল।
+এখন .github/workflows/deploy-pages.yml যোগ করা হয়েছে:
+- GitHub Actions-এ Vite build করে dist তৈরি করবে।
+- dist GitHub Pages-এ deploy হবে।
+- GitHub Repository > Settings > Pages > Build and deployment > Source = GitHub Actions নির্বাচন করবে।
+- ZIP-এর shadow-leap-game ফোল্ডারের ভেতরের সব ফাইল repository-র root-এ আপলোড করবে; nested shadow-leap-game folder নয়।
+- GitHub Actions-এ Deploy Shadow Leap Web Game সফল হলে Pages URL reload করবে।
