@@ -1,0 +1,8 @@
+SHADOW LEAP BRAND ASSETS
+- app-icon.png: 768x768 app icon artwork
+- icon-192.png / icon-512.png: web app icons
+- hero-character.png: menu character artwork
+- splash-screen.png: portrait splash-screen artwork (1080x1920)
+
+Android native icon/splash:
+After creating the Android project, copy app-icon.png into Android Studio's Image Asset tool to generate launcher icons. For a native splash screen, use Android Studio's splash screen resources or Capacitor Splash Screen plugin and use splash-screen.png as the artwork. The in-game HTML splash is already active in this project.

@@ -1,0 +1,33 @@
+SHADOW LEAP — ANDROID BUILD + ADMOB SETUP
+==========================================
+
+বর্তমান AdMob ID: App ID, Banner, Interstitial এবং Rewarded ID src/main.js-এ বসানো আছে। লাইভ বিজ্ঞাপন চালানোর আগে Google-এর test ad unit দিয়ে development পরীক্ষা করবে এবং AdMob/Google Play-এর নীতিমালা, consent ও privacy disclosures ঠিক করবে।
+
+নিজের AdMob ID বসাতে:
+1) AdMob Console-এ Android app register করো।
+2) App ID (ca-app-pub-...~...) এবং Banner/Interstitial Ad Unit ID (ca-app-pub-.../...) সংগ্রহ করো।
+3) src/main.js-এর adConfig-এ App ID, Banner, Interstitial ও Rewarded Ad Unit ID দেওয়া আছে।
+4) android/app/src/main/AndroidManifest.xml-এর <application> এর ভেতরে AndroidManifest-AdMob-snippet.xml-এর meta-data বসাও; value-তে নিজের App ID দাও।
+5) npm run android:sync চালাও।
+
+Android Launcher Icon:
+- assets/icon-only.png এবং assets/splash.png Capacitor Assets-এর source।
+- npm install সফল হলে npm run assets:android চালাও।
+- এই ZIP-এ android-resources/app/src/main/res/ এ mipmap icon এবং adaptive icon XML প্রস্তুত আছে। Android project তৈরি হলে এগুলো android/app/src/main/res/ এ কপি/merge করো; একই নামের ফাইল overwrite করতে হবে।
+- AndroidManifest.xml-এ android:icon="@mipmap/ic_launcher" এবং android:roundIcon="@mipmap/ic_launcher" নিশ্চিত করো।
+
+APK (debug):
+  npm install
+  npx cap add android     (android/ folder না থাকলে একবার)
+  npm run android:sync
+  cd android && ./gradlew assembleDebug
+  Output: android/app/build/outputs/apk/debug/app-debug.apk
+
+AAB (release):
+  Android Studio-তে Generate Signed Bundle / APK > Android App Bundle ব্যবহার করো, অথবা signing config তৈরি করে:
+  cd android && ./gradlew bundleRelease
+  Output: android/app/build/outputs/bundle/release/app-release.aab
+
+গুরুত্বপূর্ণ: এই ZIP-এ Android SDK/Gradle দিয়ে compile করা APK/AAB নেই। APK/AAB তৈরি করতে Android Studio, Android SDK, JDK এবং signing key প্রয়োজন। Release build-এর আগে privacy policy, consent, target API, data safety এবং store policy যাচাই করবে।
+
+AdMob test ID: শুধুমাত্র test; live ad income হবে না। নিজের live ID বসানোর আগে Google AdMob policy, consent/UMP প্রয়োজনীয়তা ও privacy disclosures ঠিক করো। নিজের বিজ্ঞাপন নিজে click করবে না।

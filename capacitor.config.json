@@ -1,0 +1,6 @@
+{
+  "appId": "com.shstudio.shadowleap",
+  "appName": "Shadow Leap",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}
